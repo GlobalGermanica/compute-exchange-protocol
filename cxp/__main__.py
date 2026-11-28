@@ -150,7 +150,7 @@ def main():
     sub.add_parser('allocation-demo')
     sub.add_parser('gateway-init');sub.add_parser('gateway-info')
     gw=sub.add_parser('gateway');gw.add_argument('--bind',default='127.0.0.1');gw.add_argument('--port',type=int,default=8443);gw.add_argument('--trusted-lab',action='store_true',required=True)
-    tu=sub.add_parser('tunnel');tu.add_argument('--role',choices=['publish','access'],required=True);tu.add_argument('--gateway',required=True);tu.add_argument('--port',type=int,default=8443);tu.add_argument('--pin',required=True);tu.add_argument('--local-port',type=int,default=8400);tu.add_argument('--lanes',type=int,choices=range(1,9),default=4);tu.add_argument('--trusted-lab',action='store_true',required=True)
+    tu=sub.add_parser('tunnel');tu.add_argument('--role',choices=['publish','access'],required=True);tu.add_argument('--gateway',required=True);tu.add_argument('--port',type=int,default=8443);tu.add_argument('--pin',required=True);tu.add_argument('--local-port',type=int,default=8400);tu.add_argument('--lanes',type=int,choices=range(1,9),default=4);tu.add_argument('--trusted-lab',action='store_true',required=True);tu.add_argument('--token-stdin',action='store_true',help='Read one gateway role token from redirected standard input (automation only)')
     cb=sub.add_parser('coop-balance');cb.add_argument('--role',choices=['consumer','provider'],default='consumer')
     g=sub.add_parser('grant-federation');g.add_argument('--role',choices=['relay','federation'],required=True);g.add_argument('--name',required=True)
     r=sub.add_parser('relay');r.add_argument('--trusted-lab',action='store_true',required=True);r.add_argument('--once',action='store_true')
@@ -176,7 +176,12 @@ def main():
         else:
             if not 1<=args.port<=65535 or not 1<=args.local_port<=65535:raise ValueError('Ports must be 1..65535')
             if not re.fullmatch('[0-9a-f]{64}',args.pin):raise ValueError('Gateway pin must be 64 lowercase hex characters')
-            token=getpass.getpass('Gateway role token (hidden): ')
+            if args.token_stdin:
+                if sys.stdin.isatty():raise ValueError('--token-stdin requires redirected standard input')
+                token=sys.stdin.readline(130).rstrip('\r\n')
+                if not 32<=len(token)<=128 or not token.isascii():raise ValueError('Invalid gateway token on standard input')
+            else:
+                token=getpass.getpass('Gateway role token (hidden): ')
             asyncio.run(gw.tunnel(args.role,args.gateway,args.port,args.pin,token,args.local_port,args.lanes))
     elif args.cmd=='storage-info':
         from .storage import inspect
