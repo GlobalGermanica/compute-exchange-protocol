@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible non-security problem in a trusted lab
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, private keys, private data or security exploit details. See SECURITY.md for disclosure guidance.
+  - type: input
+    id: versions
+    attributes:
+      label: CXP, OS, Python and Node versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps (synthetic inputs only)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and sanitized logs
+    validations:
+      required: true
