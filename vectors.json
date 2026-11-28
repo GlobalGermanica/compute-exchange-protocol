@@ -1,0 +1,41 @@
+{
+  "version": "draft0",
+  "task": {
+    "profile": "wasm-i32-v1",
+    "module_b64": "AGFzbQEAAAABBwFgAn9/AX8DAgEABwcBA3J1bgAACgkBBwAgACABags=",
+    "module_sha256": "0edaa6518c68ec1abe5b4d334345823ce18e5642ec313b294626a7acaf0b708b",
+    "args": [
+      17,
+      25
+    ],
+    "limits": {
+      "wall_ms": 1000,
+      "memory_bytes": 1048576
+    },
+    "max_attempts": 3,
+    "queue_ttl_ms": 300000
+  },
+  "cases": [
+    {
+      "args": [
+        17,
+        25
+      ],
+      "value": 42
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "value": 0
+    },
+    {
+      "args": [
+        2147483647,
+        1
+      ],
+      "value": -2147483648
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "direct Market calls with simulated clock and synthetic successful completions; no HTTPS, real Wasm, or elapsed 24h endurance",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "sqlite": "3.46.1",
+  "idle_pulls": 50000,
+  "task_lifecycles": 1000,
+  "poll_threads": 4,
+  "first_half_seconds": 18.5105,
+  "second_half_seconds": 20.0482,
+  "first_half_pulls_per_second": 1350.6,
+  "second_half_pulls_per_second": 1247.0,
+  "task_lifecycles_seconds": 3.1187,
+  "restart_seconds": 0.0181,
+  "expiry_purge_seconds": 0.5302,
+  "storage_before_expiry": {
+    "storage_schema": "pre9-indexed-history-v1",
+    "active_tasks": 0,
+    "active_leases": 0,
+    "offers": 1,
+    "terminal_results": 1000,
+    "pull_records": 51001,
+    "mutation_records": 2001,
+    "retention_seconds": 86400,
+    "limits": {
+      "active_tasks": 500,
+      "retained_tasks": 100000,
+      "records_per_namespace_per_principal": 100000,
+      "records_per_namespace_total": 2000000
+    },
+    "database_bytes": 11513856,
+    "wal_bytes": 4190072,
+    "quick_check": [
+      "ok"
+    ]
+  },
+  "replay_after_restart": "PASS",
+  "24h_boundary_and_purge": "PASS",
+  "integrity_after_purge": "ok"
+}

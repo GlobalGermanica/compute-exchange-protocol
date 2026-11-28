@@ -1,0 +1,102 @@
+{
+  "scope": "one physical host; two provider threads; loopback HTTPS",
+  "calibration": {
+    "version": 1,
+    "created": 1795896310.146028,
+    "broker": "e3be91c59d42a5c78ab1eb53ae53a7abef03a12d0a41880a6c991dfae9387741",
+    "host": "5b301c35e63be709016d382cb5ec55b3882107f2b0c360c87da6ff97893ee02d",
+    "workload": "primes",
+    "chunks": 8,
+    "workers": 2,
+    "capacity_id": "8fd55bc189e54ff628d240a28b23519a365e16890bf9100bedce26a61c18ed43",
+    "slots": 2,
+    "rtt_s": 0.005123905999880662,
+    "points": [
+      {
+        "size": 500000,
+        "local_s": [
+          0.3477522440002758,
+          0.39487272399992435,
+          0.25428816600015125
+        ],
+        "broker_s": [
+          0.3690564430003178,
+          0.7270347839998976,
+          0.38254502199970375
+        ],
+        "verified_count": 41538
+      },
+      {
+        "size": 4000000,
+        "local_s": [
+          1.1062587149999672,
+          1.1026678739999625,
+          1.0836727189998783
+        ],
+        "broker_s": [
+          1.4705915300000925,
+          1.4579724529999112,
+          1.0918945180001174
+        ],
+        "verified_count": 283146
+      }
+    ]
+  },
+  "automatic": {
+    "workload": "primes",
+    "size": 2000000,
+    "chunks": 8,
+    "result": {
+      "count": 148933
+    },
+    "elapsed_s": 0.4902,
+    "allocation": {
+      "route": "local",
+      "reason": "broker advantage does not clear 20% margin",
+      "estimated_local_s": 0.5227,
+      "estimated_broker_s": 0.9677,
+      "capacity_slots": 2,
+      "probe_rtt_s": 0.0047,
+      "minimum_saving_fraction": 0.2
+    },
+    "decision_s": 0.0108,
+    "total_elapsed_s": 0.501
+  },
+  "forced_local": {
+    "workload": "primes",
+    "size": 2000000,
+    "chunks": 8,
+    "result": {
+      "count": 148933
+    },
+    "elapsed_s": 0.5997,
+    "allocation": {
+      "route": "local",
+      "reason": "explicit user override"
+    },
+    "decision_s": 0.0,
+    "total_elapsed_s": 0.5997
+  },
+  "forced_broker": {
+    "workload": "primes",
+    "size": 2000000,
+    "chunks": 8,
+    "result": {
+      "count": 148933
+    },
+    "elapsed_s": 0.7443,
+    "broker_metrics": {
+      "attempts": 8,
+      "queue_to_last_lease_ms_sum": 1867,
+      "last_lease_to_terminal_ms_sum": 1060,
+      "module_bytes_submitted": 1000
+    },
+    "allocation": {
+      "route": "broker",
+      "reason": "explicit user override"
+    },
+    "decision_s": 0.0,
+    "total_elapsed_s": 0.7443
+  },
+  "verified_equal_results": true
+}

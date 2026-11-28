@@ -1,0 +1,15 @@
+{
+  "profile": "wasm-i32-v1",
+  "module_b64": "AGFzbQEAAAABBwFgAn9/AX8DAgEABwcBA3J1bgAACgkBBwAgACABbAs=",
+  "module_sha256": "18796080142522a48d620c96d6962597f069d32775e1c402c8108f2f8a56de4e",
+  "args": [
+    7,
+    6
+  ],
+  "limits": {
+    "wall_ms": 1000,
+    "memory_bytes": 1048576
+  },
+  "max_attempts": 3,
+  "queue_ttl_ms": 300000
+}

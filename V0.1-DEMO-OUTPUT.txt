@@ -1,0 +1,7 @@
+Task 1bbee54b-4b71-4c1e-b91f-01e8564d427a -> {'outcome': 'ok', 'value': 42}
+[17, 25] -> 42 (HTTPS, leased Wasm task)
+Task 8f729fb0-a6d4-4919-87bd-60c36f5258a8 -> {'outcome': 'ok', 'value': 0}
+[-1, 1] -> 0 (HTTPS, leased Wasm task)
+Task d52e4a25-0691-4bf8-a2f4-a82ed22fb827 -> {'outcome': 'ok', 'value': -2147483648}
+[2147483647, 1] -> -2147483648 (HTTPS, leased Wasm task)
+PASS: all three Draft 0 vectors

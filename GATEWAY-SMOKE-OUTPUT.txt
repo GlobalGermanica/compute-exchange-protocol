@@ -1,0 +1,2 @@
+PASS: consumer -> access -> gateway -> publisher -> broker -> provider -> result 42
+Five separate service processes; consumer in smoke-test process; loopback only.

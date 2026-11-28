@@ -1,0 +1,1 @@
+PASS: independent Broker A, Broker B, relay, provider B and consumer A processes; result 42; both usage counts 1

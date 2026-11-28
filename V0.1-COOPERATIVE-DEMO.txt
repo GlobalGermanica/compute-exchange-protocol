@@ -1,0 +1,12 @@
+Initial balances:
+member-a: balance=8 earned=0 spent=0
+member-b: balance=8 earned=0 spent=0
+Task d62870bf-7a10-4e28-a766-306442f5cc97 -> {'outcome': 'ok', 'value': 42}
+A consumed B compute:
+member-a: balance=7 earned=0 spent=1
+member-b: balance=9 earned=1 spent=0
+Task 6ade5a87-d984-4f56-a952-6a30436f8463 -> {'outcome': 'ok', 'value': 17}
+B consumed A compute:
+member-a: balance=8 earned=1 spent=1
+member-b: balance=8 earned=1 spent=1
+PASS: reciprocal exchange; all 16 units conserved

@@ -1,0 +1,538 @@
+{
+  "scope": "one Linux host; loopback HTTPS; two providers; default unguarded provider mode; no concurrent benchmark runs",
+  "repetitions": 2,
+  "summary_median_seconds": {
+    "primes": {
+      "pre4": {
+        "local_sequential": 1.79575,
+        "local_parallel": 0.9116500000000001,
+        "broker_parallel": 1.32035
+      },
+      "pre5": {
+        "local_sequential": 1.6063,
+        "local_parallel": 0.8670500000000001,
+        "broker_parallel": 1.08735
+      }
+    },
+    "pi-grid": {
+      "pre4": {
+        "local_sequential": 1.1068500000000001,
+        "local_parallel": 0.6068,
+        "broker_parallel": 1.5705
+      },
+      "pre5": {
+        "local_sequential": 1.09375,
+        "local_parallel": 0.5805,
+        "broker_parallel": 0.90945
+      }
+    }
+  },
+  "runs": [
+    {
+      "version": "pre4",
+      "trial": 1,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1324764,
+          "guest_wall_us_sum": 1313933
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1356296,
+          "guest_wall_us_sum": 1349908
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1349998,
+          "guest_wall_us_sum": 1349326
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.5877
+      },
+      "local_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 0.8201
+      },
+      "broker_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.0739,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 2525,
+          "last_lease_to_terminal_ms_sum": 1699,
+          "module_bytes_submitted": 1000
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-a": 4,
+        "provider-b": 4
+      },
+      "speedup_vs_sequential": 1.478,
+      "speedup_vs_local_parallel": 0.764,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre5",
+      "trial": 1,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1307742,
+          "guest_wall_us_sum": 1302848
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1470298,
+          "guest_wall_us_sum": 1459394
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1551460,
+          "guest_wall_us_sum": 1546563
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.5394
+      },
+      "local_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 0.8968
+      },
+      "broker_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.0847,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 3154,
+          "last_lease_to_terminal_ms_sum": 1849,
+          "module_bytes_submitted": 1000
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-a": 4,
+        "provider-b": 4
+      },
+      "speedup_vs_sequential": 1.419,
+      "speedup_vs_local_parallel": 0.827,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre5",
+      "trial": 2,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1429343,
+          "guest_wall_us_sum": 1421183
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1357505,
+          "guest_wall_us_sum": 1347409
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1396972,
+          "guest_wall_us_sum": 1390001
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.6732
+      },
+      "local_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 0.8373
+      },
+      "broker_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.09,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 2709,
+          "last_lease_to_terminal_ms_sum": 1710,
+          "module_bytes_submitted": 1000
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-a": 4,
+        "provider-b": 4
+      },
+      "speedup_vs_sequential": 1.535,
+      "speedup_vs_local_parallel": 0.768,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre4",
+      "trial": 2,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1596040,
+          "guest_wall_us_sum": 1606643
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1684984,
+          "guest_wall_us_sum": 1689723
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1376221,
+          "guest_wall_us_sum": 1368337
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 2.0038
+      },
+      "local_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.0032
+      },
+      "broker_parallel": {
+        "workload": "primes",
+        "size": 4000000,
+        "chunks": 8,
+        "result": {
+          "count": 283146
+        },
+        "elapsed_s": 1.5668,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 5633,
+          "last_lease_to_terminal_ms_sum": 1669,
+          "module_bytes_submitted": 1000
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-b": 6,
+        "provider-a": 2
+      },
+      "speedup_vs_sequential": 1.279,
+      "speedup_vs_local_parallel": 0.64,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre4",
+      "trial": 1,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 901095,
+          "guest_wall_us_sum": 889703
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 939728,
+          "guest_wall_us_sum": 933573
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 913764,
+          "guest_wall_us_sum": 902682
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.1348
+      },
+      "local_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 0.6016
+      },
+      "broker_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.5697,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 4248,
+          "last_lease_to_terminal_ms_sum": 1195,
+          "module_bytes_submitted": 936
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-b": 8
+      },
+      "speedup_vs_sequential": 0.723,
+      "speedup_vs_local_parallel": 0.383,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre5",
+      "trial": 1,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 854189,
+          "guest_wall_us_sum": 843020
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 903996,
+          "guest_wall_us_sum": 894482
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 907860,
+          "guest_wall_us_sum": 896737
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.0814
+      },
+      "local_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 0.5785
+      },
+      "broker_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 0.7299,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 1887,
+          "last_lease_to_terminal_ms_sum": 1173,
+          "module_bytes_submitted": 936
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-b": 4,
+        "provider-a": 4
+      },
+      "speedup_vs_sequential": 1.482,
+      "speedup_vs_local_parallel": 0.793,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre5",
+      "trial": 2,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 875876,
+          "guest_wall_us_sum": 869593
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 882581,
+          "guest_wall_us_sum": 873219
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 1467080,
+          "guest_wall_us_sum": 1459068
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.1061
+      },
+      "local_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 0.5825
+      },
+      "broker_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.089,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 2744,
+          "last_lease_to_terminal_ms_sum": 1864,
+          "module_bytes_submitted": 936
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-a": 4,
+        "provider-b": 4
+      },
+      "speedup_vs_sequential": 1.016,
+      "speedup_vs_local_parallel": 0.535,
+      "verified_equal_chunks": true
+    },
+    {
+      "version": "pre4",
+      "trial": 2,
+      "guest_process_measurements": {
+        "local_sequential": {
+          "samples": 8,
+          "guest_cpu_us_sum": 863372,
+          "guest_wall_us_sum": 852831
+        },
+        "local_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 890035,
+          "guest_wall_us_sum": 881770
+        },
+        "broker_parallel": {
+          "samples": 8,
+          "guest_cpu_us_sum": 894425,
+          "guest_wall_us_sum": 884422
+        }
+      },
+      "scope": "one physical host; loopback HTTPS; separate guest processes",
+      "local_sequential": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.0789
+      },
+      "local_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 0.612
+      },
+      "broker_parallel": {
+        "workload": "pi-grid",
+        "size": 20000,
+        "chunks": 8,
+        "result": {
+          "count": 314179213,
+          "pi_estimate": 3.14179213
+        },
+        "elapsed_s": 1.5713,
+        "broker_metrics": {
+          "attempts": 8,
+          "queue_to_last_lease_ms_sum": 4057,
+          "last_lease_to_terminal_ms_sum": 1162,
+          "module_bytes_submitted": 936
+        }
+      },
+      "provider_completed_chunks": {
+        "provider-b": 8
+      },
+      "speedup_vs_sequential": 0.687,
+      "speedup_vs_local_parallel": 0.389,
+      "verified_equal_chunks": true
+    }
+  ]
+}
