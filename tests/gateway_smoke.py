@@ -21,22 +21,24 @@ def main():
         processes=[];logs=[]
         def start(args,name,stdin=None):
             log=(root/(name+'.log')).open('w+');logs.append(log)
-            p=subprocess.Popen([sys.executable,'-m','cxp',*args],cwd=ROOT,stdin=subprocess.PIPE if stdin else subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,text=True)
+            p=subprocess.Popen([sys.executable,'-u','-m','cxp',*args],cwd=ROOT,stdin=subprocess.PIPE if stdin else subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,text=True)
             processes.append(p)
             if stdin:p.stdin.write(stdin+'\n');p.stdin.flush();p.stdin.close()
             return p
-        def ready(check,seconds=15):
+        def ready(check,seconds=30):
             end=time.monotonic()+seconds
+            last=None
             while time.monotonic()<end:
                 if any(p.poll() is not None for p in processes):raise RuntimeError('A service exited early')
                 try:return check()
-                except OSError:time.sleep(.15)
-            raise TimeoutError('Service not ready')
+                except OSError as exc:
+                    last=exc;time.sleep(.15)
+            raise TimeoutError('Service not ready') from last
         try:
             start(['--state',str(broker),'broker','--port',str(bp),'--trusted-lab'],'broker')
             start(['--state',str(gateway),'gateway','--port',str(gp),'--trusted-lab'],'gateway')
             # Avoid a bare probe of the TLS gateway; the tunnel retries until available.
-            args=['--gateway','127.0.0.1','--port',str(gp),'--pin',state['pin'],'--trusted-lab']
+            args=['--gateway','127.0.0.1','--port',str(gp),'--pin',state['pin'],'--trusted-lab','--token-stdin']
             start(['tunnel','--role','publish','--local-port',str(bp),*args],'publisher',state['publish'])
             start(['tunnel','--role','access','--local-port',str(ap),*args],'access',state['access'])
             url=f'https://127.0.0.1:{ap}';cs=creds(broker);c=Client(url,pin(broker),cs['consumer']['token'])
