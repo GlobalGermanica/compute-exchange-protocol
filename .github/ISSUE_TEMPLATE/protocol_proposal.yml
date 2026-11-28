@@ -1,0 +1,27 @@
+name: Protocol proposal
+description: Suggest a change to the wire contract or an optional extension
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed semantics or schema
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility, security and resource implications
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Interoperability test cases or alternatives
+    validations:
+      required: true
